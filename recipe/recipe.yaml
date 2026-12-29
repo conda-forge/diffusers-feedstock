@@ -2,7 +2,7 @@ schema_version: 1
 
 context:
   name: diffusers
-  version: "0.43.0"
+  version: "0.44.0"
 
 package:
   name: ${{ name|lower }}
@@ -10,7 +10,7 @@ package:
 
 source:
   url: https://pypi.org/packages/source/${{ name[0] }}/${{ name }}/diffusers-${{ version }}.tar.gz
-  sha256: 09b997c0e3ec775caf0604313613f7b64513dae1d54a9a083a4f2112072e539c
+  sha256: 80e54fbe4a8365d79b5d7de1fa9fa40b3628cab8d4db3c5316a16885720c7b00
 
 build:
   number: 0
@@ -24,7 +24,6 @@ requirements:
     - python ${{ python_min }}.*
   run:
     - python >=${{ python_min }}
-    - importlib-metadata
     - filelock
     - huggingface_hub >=1.32.0,<3.0
     - numpy
@@ -32,6 +31,7 @@ requirements:
     - requests
     - safetensors >=0.8.0
     - pillow
+    - importlib_metadata
 tests:
   - python:
       imports:
